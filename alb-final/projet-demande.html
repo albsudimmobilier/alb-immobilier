@@ -538,6 +538,15 @@
         <div id="bloc-accompagnement" class="cache">
           <div class="champ"><label for="a-projet">Vous souhaitez…</label>
             <select id="a-projet"><option value="vendre">Vendre mon bien</option><option value="acheter">Acheter un bien</option><option value="les_deux">Vendre et acheter</option></select></div>
+          <div id="a-recherche" class="cache">
+            <p class="sous-titre">📍 Où recherchez-vous un bien ?</p>
+            <p class="petit">Tapez une ville ou un code postal, puis ajoutez-en autant que vous voulez.<br>Exemple : Toulon, Hyères, 83400</p>
+            <div class="champ"><div style="display:flex;gap:8px;"><input type="text" id="a-recherche-saisie" placeholder="Ex. : Toulon ou 83400"><button type="button" class="bouton bouton-discret" id="a-recherche-ajouter">+ Ajouter</button></div></div>
+            <div id="a-recherche-choix" class="cache" style="margin:8px 0;"></div>
+            <div id="a-recherche-liste" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;"></div>
+            <label class="petit" style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;"><input type="checkbox" id="a-chasseur" style="margin-top:4px;"><span>J'accepte qu'un chasseur immobilier de mon secteur me recontacte pour mon achat.</span></label>
+            <p class="petit" style="margin-top:4px;"><em>Si vous ne cochez pas cette case, votre demande est envoyée uniquement aux agents et mandataires.</em></p>
+          </div>
           <div id="a-vente">
             <p class="sous-titre">🏠 Le bien à vendre</p>
             <div class="deux-colonnes">
@@ -600,7 +609,7 @@
       </section>
 
       <!-- 2. Le secteur -->
-      <section class="etape">
+      <section class="etape" id="etape-secteur">
         <h2><span class="numero">2</span> Votre secteur</h2>
         <div class="deux-colonnes">
           <div class="champ"><label for="p-cp">Code postal du bien (ou du secteur recherché)</label><input type="text" id="p-cp" inputmode="numeric" maxlength="5" placeholder="Ex. : 83000"></div>
@@ -1183,6 +1192,73 @@
   }
 
   // ----- 5. Envoi -----
+  const lieuxRecherches = []; // { label, cp, communes }
+  async function resoudreLieu(texteSaisi) {
+    const v = texteSaisi.trim();
+    const parCp = /^[0-9]{5}$/.test(v);
+    const url = parCp ? 'https://geo.api.gouv.fr/communes?codePostal=' + v + '&fields=nom,codesPostaux'
+                      : 'https://geo.api.gouv.fr/communes?nom=' + encodeURIComponent(v) + '&fields=nom,codesPostaux&boost=population&limit=1';
+    try {
+      const r = await fetch(url);
+      const liste = await r.json();
+      if (!liste.length) return null;
+      if (parCp) {
+        // Un code postal : toutes les communes de ce code postal sont prises en compte
+        return { label: v, cp: v, communes: liste.map(function (c) { return c.nom; }) };
+      }
+      // Une ville : son code postal s'affiche à côté
+      const c = liste[0];
+      // Une ville avec plusieurs codes postaux (ex. Marseille) : pas de choix demandé, la ville suffit
+      const cps = c.codesPostaux || [];
+      if (cps.length > 1) return { label: c.nom, cp: cps[0], communes: [c.nom] };
+      return { label: c.nom + ' (' + cps[0] + ')', cp: cps[0], communes: [c.nom] };
+    } catch (ex) { return null; }
+  }
+  function majRecherche() {
+    const achat = module === 'accompagnement' && el('a-projet').value === 'acheter';
+    el('a-recherche').classList.toggle('cache', !achat);
+    el('etape-secteur').classList.toggle('cache', achat);
+    el('a-recherche-liste').innerHTML = lieuxRecherches.map(function (l, i) {
+      return '<span class="pastille" style="background:#F3EDF6;border-radius:999px;padding:6px 12px;">' + e(l.label) + ' <button type="button" data-retirer="' + i + '" style="border:none;background:none;cursor:pointer;">✕</button></span>';
+    }).join('');
+  }
+  async function ajouterLieu() {
+    const v = el('a-recherche-saisie').value.trim();
+    if (!v) return;
+    const lieu = await resoudreLieu(v);
+    if (!lieu) { montrerMessage('message-envoi', 'erreur', 'Lieu introuvable : essayez une autre ville ou un autre code postal.'); return; }
+    if (lieu.communes.length > 1) { demanderVille(lieu); return; }
+    ajouterLieuChoisi(lieu);
+  }
+  function ajouterLieuChoisi(lieu) {
+    if (lieuxRecherches.some(function (l) { return l.label === lieu.label; })) return;
+    lieuxRecherches.push(lieu);
+    el('a-recherche-saisie').value = '';
+    el('a-recherche-choix').classList.add('cache');
+    el('a-recherche-choix').innerHTML = '';
+    majRecherche();
+  }
+  // Un code postal avec plusieurs villes : le particulier choisit la sienne
+  function demanderVille(lieu) {
+    const zone = el('a-recherche-choix');
+    zone.innerHTML = '<p class="petit">Plusieurs villes ont ce code postal. Choisissez la vôtre :</p>' +
+      '<div style="display:flex;gap:8px;"><select id="a-recherche-ville-choisie">' +
+      lieu.communes.map(function (c) { return '<option value="' + e(c) + '">' + e(c) + ' (' + e(lieu.cp) + ')</option>'; }).join('') +
+      '</select><button type="button" class="bouton bouton-discret" id="a-recherche-ville-ok">Ajouter</button></div>';
+    zone.classList.remove('cache');
+    el('a-recherche-ville-ok').addEventListener('click', function () {
+      const c = el('a-recherche-ville-choisie').value;
+      ajouterLieuChoisi({ label: c + ' (' + lieu.cp + ')', cp: lieu.cp, communes: [c] });
+    });
+  }
+  el('a-recherche-ajouter').addEventListener('click', ajouterLieu);
+  el('a-recherche-saisie').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ajouterLieu(); } });
+  el('a-recherche-liste').addEventListener('click', function (ev) {
+    const b = ev.target.closest('[data-retirer]');
+    if (b) { lieuxRecherches.splice(Number(b.dataset.retirer), 1); majRecherche(); }
+  });
+  el('a-projet').addEventListener('change', majRecherche);
+
   function donneesProjet() {
     const d = { module: module, mode: mode, quota: quota, pros: mode === 'direct' ? choisis : [],
       code_postal: el('p-cp').value.trim(), ville: el('p-ville').value, zone: el('p-zone').value, description: el('p-description').value.trim() };
@@ -1195,7 +1271,8 @@
       Object.assign(d, { categories: categoriesChoisies(), delai: el('t-delai').value, logement: el('t-logement').value,
         budget: el('t-budget').value, besoin_financement: avecCourtier() });
     } else {
-      Object.assign(d, { projet: el('a-projet').value, type_bien_vente: el('a-type-vente').value, avancement_vente: el('a-avancement-vente').value,
+      Object.assign(d, { recherche: el('a-projet').value === 'acheter' ? lieuxRecherches.map(function (l) { return { cp: l.cp, communes: l.communes }; }) : [], accord_chasseur: el('a-projet').value === 'acheter' && el('a-chasseur').checked,
+        projet: el('a-projet').value, type_bien_vente: el('a-type-vente').value, avancement_vente: el('a-avancement-vente').value,
         mandat: el('a-mandat').value, type_bien_achat: el('a-type-achat').value, avancement_achat: el('a-avancement-achat').value,
         budget_achat: el('a-budget').value, priorite: el('a-priorite').value });
     }
@@ -1212,6 +1289,8 @@
     if (module === 'travaux' && mode !== 'direct' && pourJocelyne(d.categories) && !el('t-rappel').checked) return 'Pour préciser vos travaux, Jocelyne doit pouvoir vous appeler : cochez la case prévue (étape 1).';
     if (module === 'travaux' && d.description.length < 20) return MESSAGES.DESCRIPTION_TROP_COURTE;
     if (module === 'accompagnement' && d.projet !== 'acheter' && d.mandat === 'exclusif') return MESSAGES.MANDAT_EXCLUSIF;
+    if (module === 'accompagnement' && d.projet === 'acheter' && !d.recherche.length) return 'Ajoutez au moins une ville ou un code postal où vous recherchez.';
+    if (module === 'accompagnement' && d.projet === 'acheter') { d.code_postal = d.recherche[0].cp; d.ville = d.recherche[0].communes[0]; d.zone = ''; }
     if (!/^[0-9]{5}$/.test(d.code_postal)) return MESSAGES.CP_INVALIDE;
     if (mode === 'direct' && (choisis.length < 1 || choisis.length > 3)) return MESSAGES.PROS_INVALIDES;
     if (!el('c-consentement').checked) return MESSAGES.CONSENTEMENT_MANQUANT;
