@@ -667,6 +667,7 @@
                 <option value="architecte">Architecte</option>
                 <option value="avocat">Avocat</option>
                 <option value="reseau">Réseau partenaire</option>
+                <option value="chasseur">Chasseur immobilier</option>
                 <option value="autre">Autre (à préciser)</option>
               </select>
             </div>
@@ -1290,7 +1291,7 @@
   }).join('');
 
   // Les autres professionnels : enregistrés comme « autre métier » avec ce nom
-  const AUTRES_PROS = { notaire: 'Notaire', diagnostiqueur: 'Diagnostiqueur', architecte: 'Architecte', avocat: 'Avocat', reseau: 'Réseau partenaire' };
+  const AUTRES_PROS = { notaire: 'Notaire', diagnostiqueur: 'Diagnostiqueur', architecte: 'Architecte', avocat: 'Avocat', reseau: 'Réseau partenaire', chasseur: 'Chasseur immobilier' };
 
   function metiersArtisanCoches() {
     return Array.from(document.querySelectorAll('input[name="metier-artisan"]:checked')).map(function (c) { return c.value; });
