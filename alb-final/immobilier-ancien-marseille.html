@@ -651,7 +651,7 @@
     liste.innerHTML = pros.length ? pros.map(p => {
       let metier = p.role === 'immo' ? (METIER[p.sous_role_immo] || 'professionnel de l\'immobilier') : (METIER[p.role] || 'professionnel');
       const corps = (p.metiers_artisan || []).map(c => CORPS[c]).filter(Boolean);
-      if (p.role === 'artisan' && corps.length) metier = 'artisan : ' + corps.join(', ');
+      if (p.role === 'autre' && p.metier_autre) metier = String(p.metier_autre).toLowerCase();
       const prenom = (p.prenom || '').charAt(0).toUpperCase() + (p.prenom || '').slice(1);
       const nom = (p.nom || '').charAt(0).toUpperCase() + (p.nom || '').slice(1).toLowerCase();
       return `<li><strong>${echapper(prenom + ' ' + nom)}</strong>, ${echapper(metier)}${p.nom_entreprise ? ' (' + echapper(p.nom_entreprise) + ')' : ''}</li>`;
