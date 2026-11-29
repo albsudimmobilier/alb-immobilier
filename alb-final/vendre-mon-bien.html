@@ -1325,7 +1325,8 @@
     const info = document.getElementById('b-secteur-info');
     const ville = valeur('b-ville');
     if (!ville) { info.textContent = ''; return; }
-    const { data } = await albSupabase.rpc('alb_secteur_commune', { p_ville: ville });
+    const cpSaisi = valeur('b-cp');
+    const { data } = await albSupabase.rpc('alb_secteur_commune', { p_ville: ville, p_cp: /^[0-9]{5}$/.test(cpSaisi) ? cpSaisi : null });
     if (ville !== valeur('b-ville')) return;
     info.innerHTML = data ? '📍 Secteur : <strong>' + String(data).replace('/', ' / ') + '</strong>' : '';
   }

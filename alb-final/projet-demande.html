@@ -1034,7 +1034,8 @@
   async function majSecteur(ville) {
     let secteur = null;
     if (ville) {
-      const { data } = await albSupabase.rpc('alb_secteur_commune', { p_ville: ville });
+      const cpSaisi = el('p-cp').value.trim();
+      const { data } = await albSupabase.rpc('alb_secteur_commune', { p_ville: ville, p_cp: /^[0-9]{5}$/.test(cpSaisi) ? cpSaisi : null });
       secteur = data || null;
     }
     majZones();
