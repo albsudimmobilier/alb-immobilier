@@ -347,7 +347,7 @@
       const l = espaceLiens[id];
       const lien = location.origin + '/nouveau-code.html#jeton=' + l.jeton;
       const tel = String(l.telephone || '').replace(/[^0-9+]/g, '');
-      const sms = 'Bonjour ' + (l.prenom || '') + ', c\'est Jocelyne d\'ALB Immobilier. Comme convenu, votre espace est prêt ! Pour l\'activer, choisissez votre code PIN ici (lien valable 7 jours) : ' + lien + ' À la bien !';
+      const sms = 'Bonjour ' + (l.prenom || '') + ', c\'est Jocelyne d\'ALB Sud Immobilier. Comme convenu, votre espace est prêt ! Pour l\'activer, choisissez votre code PIN ici (lien valable 7 jours) : ' + lien + ' À la bien !';
       return cadre('<p style="margin:0 0 6px;font-weight:700;color:#4B1A3E;">✅ Espace créé pour ' + e(l.prenom) + ' · ' + e(l.email) + ' · ⏳ pas encore activé</p>' +
         '<p class="aide">Envoie-lui son lien toi-même. Tant qu\'il ne l\'a pas ouvert, son espace reste « pas encore activé ». Le lien est valable 7 jours.</p>' +
         '<textarea id="esp-sms-' + e(id) + '" readonly style="width:100%;min-height:90px;">' + e(sms) + '</textarea>' +

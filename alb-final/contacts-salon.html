@@ -231,7 +231,7 @@
     const infos = espaces[id];
     const lien = location.origin + '/nouveau-code.html#jeton=' + infos.jeton;
     const tel = String(infos.telephone || '').replace(/[^0-9+]/g, '');
-    const sms = 'Bonjour ' + (infos.prenom || '') + ', c\'est Jocelyne d\'ALB Immobilier. Comme convenu, votre espace est prêt ! Pour l\'activer, choisissez votre code PIN ici (lien valable 7 jours) : ' + lien + ' À la bien !';
+    const sms = 'Bonjour ' + (infos.prenom || '') + ', c\'est Jocelyne d\'ALB Sud Immobilier. Comme convenu, votre espace est prêt ! Pour l\'activer, choisissez votre code PIN ici (lien valable 7 jours) : ' + lien + ' À la bien !';
     const mail = 'Bonjour ' + (infos.prenom || '') + ',\n\nMerci pour notre échange ! Comme convenu, votre espace ALB Immobilier est prêt.\n\n' +
       'Pour l\'activer, il vous suffit de choisir votre code PIN (4 chiffres) en cliquant sur ce lien :\n' + lien + '\n\n' +
       'Ce lien est valable 7 jours et ne sert qu\'une seule fois. Ensuite, vous vous connecterez avec votre adresse e-mail (' + (infos.email || '') + ') et votre code PIN.\n\n' +
