@@ -15,4 +15,4 @@ jobs:
       - name: Déployer la fonction
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-        run: npx --yes supabase@latest functions deploy alb-connexion --project-ref kutbxyinpokebjdemlnq --use-api --no-verify-jwt
+        run: npx --yes supabase@latest functions deploy alb-connexion --project-ref kutbxyinpokebjdemlnq --use-api --no-verify-jwt --yes
