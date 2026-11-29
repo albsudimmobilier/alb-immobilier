@@ -75,9 +75,9 @@
     const sec = d.secteurs || [];
     const a = s => s.activite || {};
     const tableaux = [];
-    if (sec.some(s => s.artisans || s.courtiers || s.agents_mandataires)) {
-      tableaux.push(bloc('🤝 Nos pros ALB', sec, [['Secteur'], ['Artisans', 1], ['Courtiers', 1], ['Agents / mandataires', 1]],
-        s => '<tr><td>' + nomSecteur(s) + '</td><td class="n">' + nb(s.artisans) + '</td><td class="n">' + nb(s.courtiers) + '</td><td class="n">' + nb(s.agents_mandataires) + '</td></tr>'));
+    if (sec.some(s => s.artisans || s.courtiers || s.agents_mandataires || s.chasseurs)) {
+      tableaux.push(bloc('🤝 Nos pros ALB', sec, [['Secteur'], ['Artisans', 1], ['Courtiers', 1], ['Agents / mandataires', 1], ['Chasseurs immobiliers', 1]],
+        s => '<tr><td>' + nomSecteur(s) + '</td><td class="n">' + nb(s.artisans) + '</td><td class="n">' + nb(s.courtiers) + '</td><td class="n">' + nb(s.agents_mandataires) + '</td><td class="n">' + nb(s.chasseurs) + '</td></tr>'));
     }
     const VV = ['vendeurs_particuliers', 'visites_particuliers', 'visites_accompagnees', 'ventes_particuliers', 'ventes_accompagnees'];
     if (sec.some(s => VV.some(k => a(s)[k] != null))) {
