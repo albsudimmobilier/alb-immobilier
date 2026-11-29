@@ -21,7 +21,7 @@ begin
   end if;
 
   -- Secteurs couverts par les communes recherchées
-  select coalesce(array_agg(distinct secteur), '{}') into v_secteurs
+  select coalesce(array_agg(distinct secteur), '{}'::text[]) into v_secteurs
   from public.alb_communes_secteur
   where commune = any(coalesce(p_communes, '{}'));
 
@@ -36,12 +36,13 @@ begin
       and coalesce(pr.status_disponibilite, '') <> 'non_disponible'
       and exists (
         select 1 from unnest(coalesce(pr.zone_intervention, '{}'::text[])) z
-        where z = any(v_secteurs) or z = 'Toute la région PACA'
+        where z = any(v_secteurs)
+           or (z = 'Toute la région PACA' and cardinality(v_secteurs) > 0)
       )
     on conflict do nothing
     returning pro_id
   )
-  select coalesce(array_agg(pro_id), '{}') into v_ajoutes from ajoutes;
+  select coalesce(array_agg(pro_id), '{}'::uuid[]) into v_ajoutes from ajoutes;
 
   if coalesce(array_length(v_ajoutes, 1), 0) > 0 then
     update public.alb_projets set statut = 'envoyee', maj_le = now() where id = p.id and statut = 'a_orienter';

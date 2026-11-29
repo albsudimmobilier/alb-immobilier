@@ -1,0 +1,3 @@
+-- Correctif (appliqué) : « Toute la région PACA » ne compte que si la commune est bien en PACA
+-- (évite d'envoyer une demande hors PACA à un chasseur PACA).
+-- Le reste de la fonction est identique à 20261129000000_alb_distribuer_chasseurs.sql.
