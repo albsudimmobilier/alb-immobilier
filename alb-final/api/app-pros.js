@@ -377,7 +377,7 @@ function createProCard(pro) {
       ${avatarHtml(pro)}
       <div class="pro-name">${echapper(nomAffiche(pro))}</div>
       <div class="pro-role">${echapper(libelleComplet(pro))}</div>
-      ${pro.nom_entreprise ? `<div class="pro-role">${echapper(pro.nom_entreprise)}</div>` : ''}
+      ${pro.nom_entreprise ? `<div class="pro-entreprise">${echapper(pro.nom_entreprise)}</div>` : ''}
       ${pro.badge_alb ? `<div class="pro-valide" title="${echapper(TEXTE_BADGE)}">Validé ALB ✓</div>` : ''}
     </div>
     <div class="pro-body">
@@ -440,7 +440,7 @@ function viewProfile(proIdEncode) {
   document.getElementById('fiche-pro-contenu').innerHTML = `
     <h2>${echapper(nomAffiche(pro))}</h2>
     <p class="fiche-role">${echapper(libelleComplet(pro))}${pro.badge_alb ? ' · Validé ALB ✓' : ''}</p>
-    ${pro.nom_entreprise ? `<p class="fiche-role">${echapper(pro.nom_entreprise)}</p>` : ''}
+    ${pro.nom_entreprise ? `<p class="fiche-entreprise">${echapper(pro.nom_entreprise)}</p>` : ''}
     ${pro.badge_alb ? `<p class="fiche-ligne">🏅 ${echapper(TEXTE_BADGE)}</p>` : ''}
     ${pro.presentation || pro.bio ? `<p class="fiche-ligne">${echapper(pro.presentation || pro.bio)}</p>` : ''}
     ${localisation ? `<p class="fiche-ligne">📍 ${echapper(localisation)}</p>` : ''}
