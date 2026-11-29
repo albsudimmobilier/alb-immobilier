@@ -328,8 +328,15 @@ function renderPros() {
   pagePros.forEach(pro => grid.appendChild(createProCard(pro)));
 }
 
+// Identité : prénom et nom de la personne (à défaut, le nom de l'entreprise)
 function nomAffiche(pro) {
-  return pro.nom_entreprise || `${pro.prenom || ''} ${pro.nom || ''}`.trim();
+  return `${pro.prenom || ''} ${pro.nom || ''}`.trim() || pro.nom_entreprise || '';
+}
+
+// Identité avec l'entreprise entre parenthèses, pour les textes de phrase
+function nomAvecEntreprise(pro) {
+  const identite = nomAffiche(pro);
+  return pro.nom_entreprise && identite !== pro.nom_entreprise ? `${identite} (${pro.nom_entreprise})` : identite;
 }
 
 function avatarHtml(pro) {
@@ -370,6 +377,7 @@ function createProCard(pro) {
       ${avatarHtml(pro)}
       <div class="pro-name">${echapper(nomAffiche(pro))}</div>
       <div class="pro-role">${echapper(libelleComplet(pro))}</div>
+      ${pro.nom_entreprise ? `<div class="pro-role">${echapper(pro.nom_entreprise)}</div>` : ''}
       ${pro.badge_alb ? `<div class="pro-valide" title="${echapper(TEXTE_BADGE)}">Validé ALB ✓</div>` : ''}
     </div>
     <div class="pro-body">
@@ -432,6 +440,7 @@ function viewProfile(proIdEncode) {
   document.getElementById('fiche-pro-contenu').innerHTML = `
     <h2>${echapper(nomAffiche(pro))}</h2>
     <p class="fiche-role">${echapper(libelleComplet(pro))}${pro.badge_alb ? ' · Validé ALB ✓' : ''}</p>
+    ${pro.nom_entreprise ? `<p class="fiche-role">${echapper(pro.nom_entreprise)}</p>` : ''}
     ${pro.badge_alb ? `<p class="fiche-ligne">🏅 ${echapper(TEXTE_BADGE)}</p>` : ''}
     ${pro.presentation || pro.bio ? `<p class="fiche-ligne">${echapper(pro.presentation || pro.bio)}</p>` : ''}
     ${localisation ? `<p class="fiche-ligne">📍 ${echapper(localisation)}</p>` : ''}
@@ -543,7 +552,7 @@ async function ouvrirAvis(proIdEncode) {
   if (!pro) return;
   const fenetre = fenetreAvis();
   const contenu = document.getElementById('avis-contenu');
-  const titre = `<h2>Votre avis sur ${echapper(nomAffiche(pro))}</h2>`;
+  const titre = `<h2>Votre avis sur ${echapper(nomAvecEntreprise(pro))}</h2>`;
   contenu.innerHTML = titre + '<p class="avis-info">Un instant…</p>';
   fenetre.classList.add('active');
 
@@ -657,7 +666,7 @@ function fenetreContact() {
 
 function ouvrirContact(proId) {
   const pro = allPros.find(p => p.id === proId);
-  const nom = pro ? nomAffiche(pro) : 'ce pro';
+  const nom = pro ? nomAvecEntreprise(pro) : 'ce pro';
   const lienConnexion = 'espace-alb.html?contacter=' + encodeURIComponent(proId);
   const fenetre = fenetreContact();
   document.getElementById('contact-contenu').innerHTML =
