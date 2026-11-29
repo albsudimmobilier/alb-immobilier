@@ -12,8 +12,12 @@
 // Zones proposées (les filtres de « Nos pros ALB » se construisent tout seuls
 // à partir des zones des pros en ligne, y compris les « autres zones »)
 const ZONES_PAR_DEPARTEMENT = {
+  'Alpes-de-Haute-Provence': ['Digne et environs', 'Forcalquier / Haute-Provence', 'Manosque / Valensole', 'Sisteron / Serre-Ponçon', 'Ubaye'],
+  'Hautes-Alpes': ['Briançonnais / Queyras', 'Buëch / Dévoluy', 'Champsaur / Valgaudemar', 'Embrunais / Serrois', 'Gap et environs'],
+  'Alpes-Maritimes': ['Arrière-pays Alpes-Maritimes', 'Cannes / Grasse', 'Menton / Côte Est', 'Moyen pays / Vallée du Var', 'Nice et environs'],
+  'Bouches-du-Rhône': ['Marseille et environs', "Pays d'Aix", 'Aubagne/La Ciotat', 'Étang de Berre/Martigues', 'Salon/Pays d\'Arles'],
   'Var': ['Toulon et environs', 'Centre Var', 'Est Var/Golfe', 'Dracénie', 'Haut Var/Verdon'],
-  'Bouches-du-Rhône': ['Marseille et environs', "Pays d'Aix", 'Aubagne/La Ciotat', 'Étang de Berre/Martigues', 'Salon/Pays d\'Arles']
+  'Vaucluse': ['Avignon et environs', 'Carpentras / Monts de Vaucluse', 'Luberon', 'Orange / Ventoux', 'Sud Luberon / Cavaillon']
 };
 const ZONES = [].concat.apply([], Object.values(ZONES_PAR_DEPARTEMENT));
 const METIERS = { courtier: '🏦 Courtier', artisan: '🔨 Artisan', agent: '🏠 Agent immobilier', mandataire: '📋 Mandataire immobilier', autre: '🤝 Autre métier' };
