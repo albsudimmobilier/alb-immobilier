@@ -147,7 +147,7 @@ export const emailTemplates = {
           <hr style="border: none; border-top: 1px solid #E0E0E0; margin: 30px 0;">
           
           <p style="color: #999; font-size: 12px; text-align: center;">
-            © 2026 ALB Immobilier • L'immobilier, remis à l'humain
+            © 2026 ALB Sud Immobilier • Plateforme ALB Immobilier • L'immobilier, remis à l'humain
           </p>
         </body>
       </html>
@@ -179,7 +179,7 @@ export const emailTemplates = {
           <hr style="border: none; border-top: 1px solid #E0E0E0; margin: 30px 0;">
           
           <p style="color: #999; font-size: 12px; text-align: center;">
-            © 2026 ALB Immobilier • L'immobilier, remis à l'humain
+            © 2026 ALB Sud Immobilier • Plateforme ALB Immobilier • L'immobilier, remis à l'humain
           </p>
         </body>
       </html>
