@@ -18,8 +18,12 @@
   const e = function (t) { return albEchapper(t); };
   function el(id) { return document.getElementById(id); }
   const ZONES_PAR_DEPARTEMENT = {
+    'Alpes-de-Haute-Provence': ['Digne et environs', 'Forcalquier / Haute-Provence', 'Manosque / Valensole', 'Sisteron / Serre-Ponçon', 'Ubaye'],
+    'Hautes-Alpes': ['Briançonnais / Queyras', 'Buëch / Dévoluy', 'Champsaur / Valgaudemar', 'Embrunais / Serrois', 'Gap et environs'],
+    'Alpes-Maritimes': ['Arrière-pays Alpes-Maritimes', 'Cannes / Grasse', 'Menton / Côte Est', 'Moyen pays / Vallée du Var', 'Nice et environs'],
+    'Bouches-du-Rhône': ['Marseille et environs', "Pays d'Aix", 'Aubagne/La Ciotat', 'Étang de Berre/Martigues', "Salon/Pays d'Arles"],
     'Var': ['Toulon et environs', 'Centre Var', 'Est Var/Golfe', 'Dracénie', 'Haut Var/Verdon'],
-    'Bouches-du-Rhône': ['Marseille et environs', "Pays d'Aix", 'Aubagne/La Ciotat', 'Étang de Berre/Martigues', "Salon/Pays d'Arles"]
+    'Vaucluse': ['Avignon et environs', 'Carpentras / Monts de Vaucluse', 'Luberon', 'Orange / Ventoux', 'Sud Luberon / Cavaillon']
   };
   const ZONES_CONNUES = Object.keys(ZONES_PAR_DEPARTEMENT).reduce(function (t, d) { return t.concat(ZONES_PAR_DEPARTEMENT[d]); }, []);
   const DISPOS = { joignable: '🟢 Disponible', 'occupé': '🟡 Occupé en ce moment', non_disponible: '🔴 Indisponible (congés, trop de travail…)' };

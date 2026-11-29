@@ -1,6 +1,16 @@
 import { createClient } from '@supabase/supabase-js';
 import { randomUUID } from 'crypto';
 
+// Les 30 secteurs d'intervention ALB (les seuls acceptés pour un professionnel)
+const SECTEURS_AUTORISES = [
+  'Digne et environs', 'Forcalquier / Haute-Provence', 'Manosque / Valensole', 'Sisteron / Serre-Ponçon', 'Ubaye',
+  'Briançonnais / Queyras', 'Buëch / Dévoluy', 'Champsaur / Valgaudemar', 'Embrunais / Serrois', 'Gap et environs',
+  'Arrière-pays Alpes-Maritimes', 'Cannes / Grasse', 'Menton / Côte Est', 'Moyen pays / Vallée du Var', 'Nice et environs',
+  'Aubagne/La Ciotat', 'Étang de Berre/Martigues', 'Marseille et environs', "Pays d'Aix", 'Salon/Pays d\'Arles',
+  'Centre Var', 'Dracénie', 'Est Var/Golfe', 'Haut Var/Verdon', 'Toulon et environs',
+  'Avignon et environs', 'Carpentras / Monts de Vaucluse', 'Luberon', 'Orange / Ventoux', 'Sud Luberon / Cavaillon'
+];
+
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -134,6 +144,15 @@ export default async (req) => {
       return json({ error: 'Le SIRET est obligatoire pour les professionnels' }, 400);
     }
 
+    // Secteurs : une liste de secteurs connus (plus de texte libre)
+    const zonesListe = Array.isArray(zones) ? zones.filter((z) => typeof z === 'string') : [];
+    if (zonesListe.some((z) => !SECTEURS_AUTORISES.includes(z))) {
+      return json({ error: 'Secteur inconnu' }, 400);
+    }
+    if (isPro && zonesListe.length === 0) {
+      return json({ error: 'Choisissez au moins un secteur d\'intervention' }, 400);
+    }
+
     // Un professionnel doit accepter que ses coordonnées soient transmises aux particuliers à recontacter
     if (isPro && accepte_transmission !== true) {
       return json({ error: 'Vous devez accepter la transmission de vos coordonnées aux particuliers que vous devez recontacter' }, 400);
@@ -188,7 +207,7 @@ export default async (req) => {
       siret: isPro ? siret : null,
       role: mapToDbRole(profil),
       statut_verifie,
-      zone_intervention: zones ? [zones] : null
+      zone_intervention: zonesListe.length ? zonesListe : null
     };
 
     if (isPro) {
@@ -229,7 +248,7 @@ export default async (req) => {
         await sendWelcomeTemplate(email, pin, prenom, 1, brevoApiKey);
 
         // Template #2 : Nouveau PRO À Valider à Joce
-        await sendProNotificationToJoce(prenom, nom, email, telephone, siret, profil, zones, brevoApiKey);
+        await sendProNotificationToJoce(prenom, nom, email, telephone, siret, profil, zonesListe.join(', '), brevoApiKey);
       } else if (isAcquereur) {
         // Template #14 : Bienvenue Acheteur
         await sendWelcomeTemplate(email, pin, prenom, 14, brevoApiKey);

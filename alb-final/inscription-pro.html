@@ -205,8 +205,8 @@
         </div>
 
         <div class="form-group">
-          <label for="zones">Zone d'intervention (ex: Var, PACA)</label>
-          <input type="text" id="zones" name="zones" />
+          <label>Secteurs d'intervention * (cochez tous ceux où vous travaillez)</label>
+          <div id="zones-group"></div>
         </div>
 
         <div class="checkbox-group">
@@ -241,6 +241,21 @@
       metiersGroup.style.display = profilSelect.value === 'artisan' ? 'block' : 'none';
     });
 
+    // Secteurs d'intervention : cases à cocher, regroupées par département
+    const SECTEURS_PAR_DEPARTEMENT = {
+      'Alpes-de-Haute-Provence (04)': ['Digne et environs', 'Forcalquier / Haute-Provence', 'Manosque / Valensole', 'Sisteron / Serre-Ponçon', 'Ubaye'],
+      'Hautes-Alpes (05)': ['Briançonnais / Queyras', 'Buëch / Dévoluy', 'Champsaur / Valgaudemar', 'Embrunais / Serrois', 'Gap et environs'],
+      'Alpes-Maritimes (06)': ['Arrière-pays Alpes-Maritimes', 'Cannes / Grasse', 'Menton / Côte Est', 'Moyen pays / Vallée du Var', 'Nice et environs'],
+      'Bouches-du-Rhône (13)': ['Aubagne/La Ciotat', 'Étang de Berre/Martigues', 'Marseille et environs', "Pays d'Aix", "Salon/Pays d'Arles"],
+      'Var (83)': ['Centre Var', 'Dracénie', 'Est Var/Golfe', 'Haut Var/Verdon', 'Toulon et environs'],
+      'Vaucluse (84)': ['Avignon et environs', 'Carpentras / Monts de Vaucluse', 'Luberon', 'Orange / Ventoux', 'Sud Luberon / Cavaillon']
+    };
+    const zonesGroup = document.getElementById('zones-group');
+    zonesGroup.innerHTML = Object.entries(SECTEURS_PAR_DEPARTEMENT).map(([dep, secteurs]) =>
+      '<p style="margin:10px 0 4px;font-weight:600;">' + dep + '</p>' +
+      secteurs.map((s) => '<div class="checkbox-group"><input type="checkbox" class="zone-check" value="' + s.replace(/"/g, '&quot;') + '" id="zone-' + s.replace(/[^a-zA-Z0-9]/g, '') + '" /><label for="zone-' + s.replace(/[^a-zA-Z0-9]/g, '') + '">' + s + '</label></div>').join('')
+    ).join('');
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -250,7 +265,7 @@
       const email = document.getElementById('email').value.trim();
       const telephone = document.getElementById('telephone').value.trim();
       const siret = document.getElementById('siret').value.trim();
-      const zones = document.getElementById('zones').value.trim();
+      const zones = Array.from(document.querySelectorAll('.zone-check:checked')).map((el) => el.value);
       const metiers = Array.from(document.querySelectorAll('input[name="metier"]:checked')).map((el) => el.value);
 
       if (!profil || !prenom || !nom || !email || !telephone || !siret) {
@@ -268,6 +283,11 @@
         return;
       }
 
+      if (zones.length === 0) {
+        showError('Choisissez au moins un secteur d\'intervention');
+        return;
+      }
+
       if (!document.getElementById('accepte-transmission').checked) {
         showError('Vous devez accepter la transmission de vos coordonnées aux particuliers que vous devez recontacter');
         return;
@@ -282,7 +302,7 @@
             email,
             telephone,
             siret,
-            zones: zones || null,
+            zones,
             profil,  // ← courtier, artisan, agent, mandataire
             accepte_transmission: true,
             profession: metiers.length ? metiers : null
