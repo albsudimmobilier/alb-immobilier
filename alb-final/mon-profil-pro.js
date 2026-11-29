@@ -157,8 +157,6 @@
               return '<label><input type="checkbox" class="pp-zone" value="' + e(z) + '"' + (zones.indexOf(z) !== -1 ? ' checked' : '') + '> ' + e(z) + '</label>';
             }).join('') + '</div></div>';
         }).join('') +
-        '<div class="pp-champ"><label for="pp-autres">Autres zones <span class="pp-leger">— séparées par une virgule</span></label>' +
-          '<input id="pp-autres" maxlength="200" value="' + e(zones.filter(function (z) { return ZONES_CONNUES.indexOf(z) === -1; }).join(', ')) + '"></div>' +
         '<p class="pp-aide">Vos numéros officiels (ORIAS, carte T…) et vos attestations s’envoient dans « Mes papiers », juste en dessous. Nom de l’entreprise ou SIRET : à changer avec Jocelyne (07 45 60 28 05).</p>' +
         '<div class="message" id="pp-msg-fiche"></div>' +
         '<button type="submit" class="bouton pp-enregistrer">💾 Enregistrer ma fiche</button>' +
@@ -334,14 +332,14 @@
     if (!el('pp-form')) return null;
     return {
       dispo: el('pp-dispo').value, horaires: el('pp-horaires').value, tel: el('pp-tel').checked, visio: el('pp-visio').checked, physique: el('pp-physique').checked,
-      presentation: el('pp-presentation').value, ville: el('pp-ville').value, cp: el('pp-cp').value, autres: el('pp-autres').value,
+      presentation: el('pp-presentation').value, ville: el('pp-ville').value, cp: el('pp-cp').value,
       zones: Array.from(document.querySelectorAll('.pp-zone')).map(function (c) { return [c.value, c.checked]; })
     };
   }
   function remettreBrouillon(b) {
     if (!b || !el('pp-form')) return;
     el('pp-dispo').value = b.dispo; el('pp-horaires').value = b.horaires; el('pp-tel').checked = b.tel; el('pp-visio').checked = b.visio; el('pp-physique').checked = b.physique;
-    el('pp-presentation').value = b.presentation; el('pp-ville').value = b.ville; el('pp-cp').value = b.cp; el('pp-autres').value = b.autres;
+    el('pp-presentation').value = b.presentation; el('pp-ville').value = b.ville; el('pp-cp').value = b.cp;
     const cases = {};
     b.zones.forEach(function (z) { cases[z[0]] = z[1]; });
     document.querySelectorAll('.pp-zone').forEach(function (c) { if (c.value in cases) c.checked = cases[c.value]; });
@@ -380,8 +378,7 @@
     if (enregistrementEnCours) { enregistrementARefaire = true; return; }
     const cp = el('pp-cp').value.trim();
     if (cp && !/^[0-9]{5}$/.test(cp)) { message('pp-msg-fiche', 'erreur', ERREURS.CP_INVALIDE); return; }
-    const zones = Array.from(document.querySelectorAll('.pp-zone:checked')).map(function (c) { return c.value; })
-      .concat(el('pp-autres').value.split(',').map(function (z) { return z.trim(); }).filter(Boolean));
+    const zones = Array.from(document.querySelectorAll('.pp-zone:checked')).map(function (c) { return c.value; });
     const bouton = document.querySelector('.pp-enregistrer');
     const photoAvant = fiche.photo_a_valider || null;
     enregistrementEnCours = true;
