@@ -9,8 +9,8 @@
 // puis ranger ses communes dans la table alb_communes_secteur.
 // ============================================================
 const SECTEURS_PACA_2027 = {
-  'Alpes-Maritimes': ['Nice et environs', 'Cannes/Pays de Grasse', 'Antibes/Sophia-Antipolis', 'Menton/Riviera', 'Moyen et Haut-Pays niçois'],
-  'Vaucluse': ['Avignon et environs', 'Carpentras/Comtat Venaissin', 'Orange/Haut-Vaucluse', 'Luberon (Apt, Pertuis)', "Cavaillon/L'Isle-sur-la-Sorgue"],
-  'Alpes-de-Haute-Provence': ['Manosque/Val de Durance', 'Digne-les-Bains', 'Forcalquier/Pays de Haute-Provence', 'Sisteron', 'Verdon et Ubaye'],
-  'Hautes-Alpes': ['Gap et environs', 'Embrun/Serre-Ponçon', 'Briançon/Haute-Durance', 'Buëch (Laragne, Veynes)', 'Champsaur/Valgaudemar']
+  'Alpes-Maritimes': ['Arrière-pays Alpes-Maritimes', 'Cannes / Grasse', 'Menton / Côte Est', 'Moyen pays / Vallée du Var', 'Nice et environs'],
+  'Vaucluse': ['Avignon et environs', 'Carpentras / Monts de Vaucluse', 'Luberon', 'Orange / Ventoux', 'Sud Luberon / Cavaillon'],
+  'Alpes-de-Haute-Provence': ['Digne et environs', 'Forcalquier / Haute-Provence', 'Manosque / Valensole', 'Sisteron / Serre-Ponçon', 'Ubaye'],
+  'Hautes-Alpes': ['Briançonnais / Queyras', 'Buëch / Dévoluy', 'Champsaur / Valgaudemar', 'Embrunais / Serrois', 'Gap et environs']
 };
