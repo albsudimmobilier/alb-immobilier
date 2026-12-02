@@ -635,6 +635,7 @@ const MESSAGES_CONTACT = {
   MESSAGE_TROP_LONG: 'Votre message est un peu long : 2 000 caractères au maximum.',
   CGU_NON_ACCEPTEES: 'Pour continuer, merci d\'accepter les conditions générales.',
   RECONTACT_NON_ACCEPTE: 'Pour vous accompagner, nous devons pouvoir vous recontacter : merci de cocher la case prévue.',
+  REPONSE_PRO_NON_ACCEPTEE: 'Pour que le professionnel puisse vous répondre, merci de cocher la case « J\'accepte que ce professionnel me réponde dans mon espace ALB ».',
   PRO_INTROUVABLE: 'Ce pro n\'est plus présent sur Nos pros ALB.',
   RESEAU: 'On n\'arrive pas à joindre le serveur. Vérifiez votre connexion internet.'
 };
@@ -688,6 +689,7 @@ function ouvrirContact(proId) {
       `<label class="champ">Votre message<textarea id="contact-texte" maxlength="2000" placeholder="Bonjour, je vous contacte au sujet de…" required></textarea></label>` +
       '<label class="case"><input type="checkbox" id="contact-cgu"> <span>J\'accepte les <a href="cgu.html" target="_blank" rel="noopener">conditions générales</a> et la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>' +
       '<label class="case"><input type="checkbox" id="contact-recontact"> <span>J\'accepte d\'être recontacté(e) par ALB Sud Immobilier pour m\'accompagner dans mon projet.</span></label>' +
+      '<label class="case"><input type="checkbox" id="contact-reponse-pro"> <span>J\'accepte que ce professionnel me réponde dans mon espace ALB.</span></label>' +
       `<button type="submit" class="modal-btn" id="contact-envoyer">💬 Envoyer mon message</button>` +
     '</form>';
   document.getElementById('contact-form').onsubmit = (ev) => { ev.preventDefault(); envoyerContact(proId, nom); };
@@ -703,7 +705,8 @@ async function envoyerContact(proId, nomPro) {
     prenom: v('contact-prenom'), nom: v('contact-nom'), email: v('contact-email'), telephone: v('contact-telephone'),
     pin: v('contact-pin'), message: v('contact-texte'),
     cgu_acceptees: document.getElementById('contact-cgu').checked,
-    accepte_recontact: document.getElementById('contact-recontact').checked
+    accepte_recontact: document.getElementById('contact-recontact').checked,
+    accepte_reponse_pro: document.getElementById('contact-reponse-pro').checked
   };
   // Vérifications simples avant d'envoyer (le serveur vérifie tout de nouveau)
   if (!donnees.prenom || !donnees.nom) return erreur(echapper(messageContact('NOM_MANQUANT')));
@@ -714,6 +717,7 @@ async function envoyerContact(proId, nomPro) {
   if (!donnees.message) return erreur(echapper(messageContact('MESSAGE_VIDE')));
   if (!donnees.cgu_acceptees) return erreur(echapper(messageContact('CGU_NON_ACCEPTEES')));
   if (!donnees.accepte_recontact) return erreur(echapper(messageContact('RECONTACT_NON_ACCEPTE')));
+  if (!donnees.accepte_reponse_pro) return erreur(echapper(messageContact('REPONSE_PRO_NON_ACCEPTEE')));
 
   const bouton = document.getElementById('contact-envoyer');
   bouton.disabled = true;
