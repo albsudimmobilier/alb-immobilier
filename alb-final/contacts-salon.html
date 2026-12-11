@@ -95,7 +95,7 @@
   <div id="etat" class="message">Chargement des contacts…</div>
 
   <div id="page" class="cache">
-    <h1>📇 Contacts du salon RENT 2026</h1>
+    <h1>📇 Contacts reçus via la page Échangeons</h1>
     <p class="aide">Les personnes qui ont rempli le formulaire après avoir scanné ton QR code. Appuie sur « J'ai rappelé » quand c'est fait : la personne passe dans « Déjà rappelés ». Si elle veut rejoindre ALB Immobilier, appuie sur « Créer son espace » pendant l'appel.</p>
 
     <div class="compteurs" id="compteurs"></div>
@@ -113,7 +113,14 @@
   // La création d'espace utilise la même fonction que « Ajouter un membre ».
   // ============================================================
   const FILTRES_ETAT = [['arappeler', 'À rappeler'], ['rappeles', 'Déjà rappelés'], ['tous', 'Tous']];
-  const choix = { etat: 'arappeler', seulementTest: false };
+  const choix = { etat: 'arappeler', seulementTest: false, metier: 'tous' };
+  const METIERS_FILTRE = [
+    'Courtier', 'Agent immobilier', 'Mandataire immobilier', 'Chasseur immobilier', 'Diagnostiqueur',
+    'Architecte', 'Avocat', 'Notaire', 'Réseau partenaire',
+    'Maçon', 'Plombier', 'Peintre', 'Couvreur', 'Chauffagiste', 'Pisciniste', 'Terrassier, assainissement',
+    'Rénovation générale', 'Électricien', 'Menuisier', 'Carreleur', 'Climaticien', 'Paysagiste', 'Façadier, isolation RGE',
+    'Autre', 'Particulier'
+  ];
   let contacts = [];
 
   const espaces = {};           // espaces créés pendant cette visite : id du contact -> infos du lien
@@ -164,7 +171,12 @@
     const liste = contacts.filter(function (c) {
       const bonEtat = choix.etat === 'tous' || (choix.etat === 'arappeler' ? !c.traite_le : !!c.traite_le);
       const bonTest = !choix.seulementTest || c.test_gratuit;
-      return bonEtat && bonTest;
+      // Les métiers cochés sont enregistrés séparés par « · » ; « Autre » est suivi de « : précision »
+      const morceaux = String(c.metier || '').split(' · ');
+      const bonMetier = choix.metier === 'tous' || morceaux.some(function (m) {
+        return m === choix.metier || m.indexOf(choix.metier + ' :') === 0;
+      });
+      return bonEtat && bonTest && bonMetier;
     });
     if (choix.etat === 'arappeler') {
       liste.sort(function (a, b) {
@@ -191,6 +203,12 @@
       return '<button type="button" class="filtre' + (choix.etat === f[0] ? ' actif' : '') + '" data-etat="' + f[0] + '">' + e(f[1]) + '</button>';
     }).join('') +
       '<button type="button" class="filtre' + (choix.seulementTest ? ' actif' : '') + '" data-test="1">⭐ Veulent tester</button>' +
+      '<select id="filtre-metier" class="filtre-metier" aria-label="Filtrer par métier">' +
+        '<option value="tous">Tous les métiers</option>' +
+        METIERS_FILTRE.map(function (m) {
+          return '<option value="' + e(m) + '"' + (choix.metier === m ? ' selected' : '') + '>' + e(m) + '</option>';
+        }).join('') +
+      '</select>' +
       '<button type="button" class="filtre" data-actualiser="1">🔄 Actualiser</button>';
   }
 
@@ -274,9 +292,11 @@
       ? '<button type="button" class="bouton-petit clair" data-action="remettre" data-id="' + e(c.id) + '">↩️ Remettre à rappeler</button>'
       : '<button type="button" class="bouton-petit or" data-action="rappele" data-id="' + e(c.id) + '">✅ J\'ai rappelé</button>';
     return '<div class="contact' + (rappele ? ' rappele' : '') + '">' +
-      '<div class="contact-tete"><div><div class="contact-nom">' + e(c.nom) + '</div><div class="contact-metier">' + e(c.metier) + '</div></div>' +
+      '<div class="contact-tete"><div><div class="contact-nom">' + e(c.nom) + '</div><div class="contact-metier">' + e(c.particulier ? 'Particulier' : [c.entreprise, c.metier].filter(Boolean).join(' · ')) + '</div></div>' +
       '<div>' + (c.test_gratuit ? '<span class="badge badge-test">⭐ Veut tester</span> ' : '') + (rappele ? '<span class="badge badge-fait">Rappelé</span>' : '') + '</div></div>' +
-      '<div class="contact-coordonnees">' + e(c.coordonnees) + '</div>' +
+      (c.telephone || c.email
+        ? '<div class="contact-coordonnees">' + (c.telephone ? '📞 ' + e(c.telephone) : '') + (c.telephone && c.email ? '<br>' : '') + (c.email ? '✉️ ' + e(c.email) : '') + '</div>'
+        : '<div class="contact-coordonnees">' + e(c.coordonnees) + '</div>') +
       '<div class="contact-date">Reçu le ' + e(formatDateFr(c.cree_le)) + (rappele ? ' · rappelé le ' + e(formatDateFr(c.traite_le)) : '') + '</div>' +
       '<textarea id="note-' + e(c.id) + '" placeholder="Une note pour toi (ce qu\'on s\'est dit, quand rappeler…)">' + e(noteTexte) + '</textarea>' +
       '<div class="contact-actions">' + actionsContact + boutonEspace + boutonEtat +
@@ -392,6 +412,7 @@
 
   // Montre ou cache la case « Lequel ? » quand on choisit « Autre métier »
   document.addEventListener('change', function (evenement) {
+    if (evenement.target.id === 'filtre-metier') { choix.metier = evenement.target.value; dessinerTout(); return; }
     const liste = evenement.target.closest('select[data-metier]');
     if (!liste) { return; }
     const id = liste.dataset.metier;

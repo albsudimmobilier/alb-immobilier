@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Échangeons « À la bien » - RENT 2026 | ALB Sud Immobilier</title>
+  <title>Échangeons « À la bien » | ALB Sud Immobilier</title>
   <link rel="stylesheet" href="rent.css">
 </head>
 <body>
@@ -30,26 +30,86 @@
     </section>
 
     <section class="rent-carte" aria-labelledby="rent-form-titre">
-      <h1 id="rent-form-titre">Échangeons « À la bien » ! RENT 2026</h1>
-      <p class="rent-intro">Ravie d'avoir échangé avec vous au salon RENT ! Laissez-moi vos coordonnées pour recevoir vos accès et rester en contact.</p>
+      <h1 id="rent-form-titre">Échangeons « À la bien » !</h1>
+      <p class="rent-intro">Merci de votre passage ! Laissez-moi vos coordonnées pour que nous restions en contact.</p>
 
       <form id="rent-formulaire" novalidate>
         <div class="rent-champ">
-          <label for="rent-nom">Nom et prénom</label>
-          <input type="text" id="rent-nom" name="nom" autocomplete="name" placeholder="Marie Dupont" maxlength="200">
+          <label for="rent-prenom">Prénom</label>
+          <input type="text" id="rent-prenom" name="prenom" autocomplete="given-name" placeholder="Marie" maxlength="100">
+          <p class="rent-erreur" id="rent-prenom-erreur" role="alert"></p>
+        </div>
+
+        <div class="rent-champ">
+          <label for="rent-nom">Nom</label>
+          <input type="text" id="rent-nom" name="nom" autocomplete="family-name" placeholder="Dupont" maxlength="100">
           <p class="rent-erreur" id="rent-nom-erreur" role="alert"></p>
         </div>
 
-        <div class="rent-champ">
-          <label for="rent-metier">Métier et enseigne</label>
-          <input type="text" id="rent-metier" name="metier" placeholder="Courtier, agent Orpi, artisan…" maxlength="200">
+        <label class="rent-case" for="rent-particulier">
+          <input type="checkbox" id="rent-particulier" name="particulier">
+          <span>Je suis un particulier</span>
+        </label>
+
+        <div class="rent-champ" id="rent-bloc-entreprise">
+          <label for="rent-entreprise">Entreprise ou enseigne</label>
+          <input type="text" id="rent-entreprise" name="entreprise" autocomplete="organization" placeholder="Nom de votre entreprise" maxlength="200">
+          <p class="rent-erreur" id="rent-entreprise-erreur" role="alert"></p>
+        </div>
+
+        <div class="rent-champ" id="rent-bloc-metier">
+          <fieldset class="rent-metiers" id="rent-metier">
+            <legend>Votre métier (plusieurs choix possibles)</legend>
+
+            <p class="rent-sous-titre">Immobilier</p>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Courtier"> <span>Courtier</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Agent immobilier"> <span>Agent immobilier</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Mandataire immobilier"> <span>Mandataire immobilier</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Chasseur immobilier"> <span>Chasseur immobilier</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Diagnostiqueur"> <span>Diagnostiqueur</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Architecte"> <span>Architecte</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Avocat"> <span>Avocat</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Notaire"> <span>Notaire</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Réseau partenaire"> <span>Réseau partenaire</span></label>
+
+            <p class="rent-sous-titre">Artisans</p>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Maçon"> <span>Maçon</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Plombier"> <span>Plombier</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Peintre"> <span>Peintre</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Couvreur"> <span>Couvreur</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Chauffagiste"> <span>Chauffagiste</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Pisciniste"> <span>Pisciniste</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Terrassier, assainissement"> <span>Terrassier, assainissement</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Rénovation générale"> <span>Rénovation générale</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Électricien"> <span>Électricien</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Menuisier"> <span>Menuisier</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Carreleur"> <span>Carreleur</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Climaticien"> <span>Climaticien</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Paysagiste"> <span>Paysagiste</span></label>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Façadier, isolation RGE"> <span>Façadier, isolation RGE</span></label>
+
+            <p class="rent-sous-titre">Autre</p>
+            <label class="rent-case"><input type="checkbox" name="metier" value="Autre" id="rent-metier-autre-case"> <span>Autre</span></label>
+          </fieldset>
           <p class="rent-erreur" id="rent-metier-erreur" role="alert"></p>
+
+          <div class="rent-champ" id="rent-bloc-metier-autre" style="display: none;">
+            <label for="rent-metier-autre">Précisez votre métier</label>
+            <input type="text" id="rent-metier-autre" name="metier_autre" placeholder="Votre métier" maxlength="100">
+            <p class="rent-erreur" id="rent-metier-autre-erreur" role="alert"></p>
+          </div>
         </div>
 
         <div class="rent-champ">
-          <label for="rent-coordonnees">Téléphone et e-mail</label>
-          <input type="text" id="rent-coordonnees" name="coordonnees" autocomplete="off" placeholder="06 12 34 56 78 · marie@exemple.fr" maxlength="300">
-          <p class="rent-erreur" id="rent-coordonnees-erreur" role="alert"></p>
+          <label for="rent-telephone">Téléphone</label>
+          <input type="tel" id="rent-telephone" name="telephone" autocomplete="tel" placeholder="06 12 34 56 78" maxlength="30">
+          <p class="rent-erreur" id="rent-telephone-erreur" role="alert"></p>
+        </div>
+
+        <div class="rent-champ">
+          <label for="rent-email">E-mail</label>
+          <input type="email" id="rent-email" name="email" autocomplete="email" placeholder="marie@exemple.fr" maxlength="200">
+          <p class="rent-erreur" id="rent-email-erreur" role="alert"></p>
         </div>
 
         <div class="rent-piege" aria-hidden="true">
@@ -97,43 +157,113 @@
       document.getElementById(idChamp + '-erreur').textContent = '';
     }
 
-    // Vérifie que les coordonnées contiennent un e-mail ou un numéro de téléphone
-    function validateCoordonnees(valeur) {
-      var contientEmail = valeur.indexOf('@') > 0;
-      var nombreChiffres = (valeur.match(/\d/g) || []).length;
-      return contientEmail || nombreChiffres >= 8;
+    // Renvoie la liste des métiers cochés
+    function metiersCoches() {
+      return Array.prototype.slice.call(document.querySelectorAll('input[name="metier"]:checked')).map(function (c) { return c.value; });
+    }
+
+    // Coche ou décoche toutes les cases de métier
+    function cocherMetiers(etat) {
+      document.querySelectorAll('input[name="metier"]').forEach(function (c) { c.checked = etat; });
+      majAffichageAutre();
+    }
+
+    // Affiche le champ « Précisez » seulement si « Autre » est coché
+    function majAffichageAutre() {
+      var autreCoche = document.getElementById('rent-metier-autre-case').checked;
+      document.getElementById('rent-bloc-metier-autre').style.display = autreCoche ? '' : 'none';
+    }
+
+    // Affiche ou masque les champs entreprise et métier selon la case « particulier »
+    function majAffichageParticulier() {
+      var estParticulier = document.getElementById('rent-particulier').checked;
+      document.getElementById('rent-bloc-entreprise').style.display = estParticulier ? 'none' : '';
+      document.getElementById('rent-bloc-metier').style.display = estParticulier ? 'none' : '';
+      if (estParticulier) {
+        document.getElementById('rent-entreprise').value = '';
+        cocherMetiers(false);
+        document.getElementById('rent-metier-autre').value = '';
+        clearFieldError('rent-entreprise');
+        clearFieldError('rent-metier');
+        clearFieldError('rent-metier-autre');
+      }
+    }
+
+    // Vérifie que le téléphone contient au moins 8 chiffres
+    function validateTelephone(valeur) {
+      return (valeur.match(/\d/g) || []).length >= 8;
+    }
+
+    // Vérifie que l'e-mail a une forme correcte
+    function validateEmail(valeur) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valeur);
     }
 
     // Vérifie tout le formulaire, renvoie true si tout est correct
     function validateFormulaireSalon() {
       var tout_est_bon = true;
+      var estParticulier = document.getElementById('rent-particulier').checked;
+      var prenom = document.getElementById('rent-prenom').value.trim();
       var nom = document.getElementById('rent-nom').value.trim();
-      var metier = document.getElementById('rent-metier').value.trim();
-      var coordonnees = document.getElementById('rent-coordonnees').value.trim();
+      var entreprise = document.getElementById('rent-entreprise').value.trim();
+      var metiers = metiersCoches();
+      var metierAutre = document.getElementById('rent-metier-autre').value.trim();
+      var telephone = document.getElementById('rent-telephone').value.trim();
+      var email = document.getElementById('rent-email').value.trim();
 
+      if (prenom.length < 2) {
+        showFieldError('rent-prenom', 'Indiquez votre prénom.');
+        tout_est_bon = false;
+      }
       if (nom.length < 2) {
-        showFieldError('rent-nom', 'Indiquez votre nom et prénom.');
+        showFieldError('rent-nom', 'Indiquez votre nom.');
         tout_est_bon = false;
       }
-      if (metier.length < 2) {
-        showFieldError('rent-metier', 'Indiquez votre métier ou votre enseigne.');
+      if (!estParticulier && entreprise.length < 2) {
+        showFieldError('rent-entreprise', 'Indiquez votre entreprise ou enseigne, ou cochez « Je suis un particulier ».');
         tout_est_bon = false;
       }
-      if (!validateCoordonnees(coordonnees)) {
-        showFieldError('rent-coordonnees', 'Indiquez au moins un téléphone ou un e-mail.');
+      if (!estParticulier && metiers.length === 0) {
+        showFieldError('rent-metier', 'Cochez au moins un métier.');
+        tout_est_bon = false;
+      }
+      if (!estParticulier && metiers.indexOf('Autre') !== -1 && metierAutre.length < 2) {
+        showFieldError('rent-metier-autre', 'Précisez votre métier.');
+        tout_est_bon = false;
+      }
+      if (!validateTelephone(telephone)) {
+        showFieldError('rent-telephone', 'Indiquez un numéro de téléphone.');
+        tout_est_bon = false;
+      }
+      if (!validateEmail(email)) {
+        showFieldError('rent-email', 'Indiquez une adresse e-mail valide.');
         tout_est_bon = false;
       }
       return tout_est_bon;
     }
 
     // Envoie les informations dans la table alb_contacts_salon
+    // Les anciennes colonnes (nom, metier, coordonnees) restent remplies pour la liste existante
     function sendContactSalon() {
+      var estParticulier = document.getElementById('rent-particulier').checked;
+      var prenom = document.getElementById('rent-prenom').value.trim();
+      var nom = document.getElementById('rent-nom').value.trim();
+      var telephone = document.getElementById('rent-telephone').value.trim();
+      var email = document.getElementById('rent-email').value.trim();
+      var metier = estParticulier ? 'Particulier' : metiersCoches().map(function (m) {
+        return m === 'Autre' ? 'Autre : ' + document.getElementById('rent-metier-autre').value.trim() : m;
+      }).join(' · ');
       var corps = {
-        nom: document.getElementById('rent-nom').value.trim(),
-        metier: document.getElementById('rent-metier').value.trim(),
-        coordonnees: document.getElementById('rent-coordonnees').value.trim(),
+        prenom: prenom,
+        nom: prenom + ' ' + nom,
+        entreprise: estParticulier ? null : document.getElementById('rent-entreprise').value.trim(),
+        particulier: estParticulier,
+        metier: metier,
+        telephone: telephone,
+        email: email,
+        coordonnees: telephone + ' · ' + email,
         test_gratuit: document.getElementById('rent-test').checked,
-        salon: 'RENT 2026'
+        salon: 'Rencontre'
       };
       return fetch(RENT_SUPABASE_URL + '/rest/v1/alb_contacts_salon', {
         method: 'POST',
@@ -152,11 +282,20 @@
       formulaire.innerHTML = '<p class="rent-merci">Merci, vos coordonnées sont bien reçues. Je reviens vers vous très vite.</p>';
     }
 
-    ['rent-nom', 'rent-metier', 'rent-coordonnees'].forEach(function (idChamp) {
+    ['rent-prenom', 'rent-nom', 'rent-entreprise', 'rent-telephone', 'rent-email', 'rent-metier-autre'].forEach(function (idChamp) {
       document.getElementById(idChamp).addEventListener('input', function () {
         clearFieldError(idChamp);
       });
     });
+
+    document.querySelectorAll('input[name="metier"]').forEach(function (c) {
+      c.addEventListener('change', function () {
+        clearFieldError('rent-metier');
+        majAffichageAutre();
+      });
+    });
+
+    document.getElementById('rent-particulier').addEventListener('change', majAffichageParticulier);
 
     formulaire.addEventListener('submit', function (evenement) {
       evenement.preventDefault();
