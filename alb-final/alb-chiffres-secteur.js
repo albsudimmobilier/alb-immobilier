@@ -1,6 +1,6 @@
 // ============================================================
 // ALB en chiffres — 3 tableaux en bas de page (comme « Nos secteurs »)
-// Uniquement des nombres (jamais d'argent ni de nom). Moins de 3 = « – ».
+// Uniquement des nombres (jamais d'argent ni de nom). Zéro = « – » (aucun pour l'instant).
 // Un tableau ne s'affiche que s'il a au moins un chiffre à 3 ou plus (les pros : dès qu'il y en a un).
 // ============================================================
 (function () {
@@ -95,7 +95,7 @@
     if (sources) tableaux.push(sources);
     if (!tableaux.length) return;
     zone.innerHTML = '<h5>ALB en chiffres</h5>' + tableaux.join('') +
-      '<p class="note">Depuis le lancement d\'ALB Sud Immobilier en septembre 2026. « – » : moins de 3 pour l\'instant. ' + (sec.some(s => PROJETS.some(p => a(s)['abouties_' + p[0]] != null)) ? '« Abouties » : un pro a signé (prêt, chantier ou vente). ' : '') + 'Chiffres mis à jour automatiquement.</p>';
+      '<p class="note">Depuis le lancement d\'ALB Sud Immobilier en septembre 2026. « – » : aucun pour l\'instant. Pour les visites et les projets, les chiffres ne s\'affichent qu\'à partir de 3. ' + (sec.some(s => PROJETS.some(p => a(s)['abouties_' + p[0]] != null)) ? '« Abouties » : un pro a signé (prêt, chantier ou vente). ' : '') + 'Chiffres mis à jour automatiquement.</p>';
     zone.hidden = false;
   }
 
