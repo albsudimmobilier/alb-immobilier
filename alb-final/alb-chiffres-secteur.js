@@ -12,9 +12,9 @@
     'Marseille et environs': 'immobilier-ancien-marseille', "Pays d'Aix": 'immobilier-ancien-pays-d-aix',
     'Aubagne/La Ciotat': 'immobilier-ancien-aubagne-la-ciotat', 'Étang de Berre/Martigues': 'immobilier-ancien-etang-de-berre',
     "Salon/Pays d'Arles": 'immobilier-ancien-salon-arles',
-    'Avignon et environs': 'immobilier-ancien-avignon', 'Carpentras et Monts de Vaucluse': 'immobilier-ancien-carpentras',
-    'Orange et Ventoux': 'immobilier-ancien-orange-ventoux', 'Lubéron': 'immobilier-ancien-luberon',
-    'Sud Lubéron et Cavaillon': 'immobilier-ancien-sud-luberon-cavaillon'
+    'Avignon et environs': 'immobilier-ancien-avignon', 'Carpentras / Monts de Vaucluse': 'immobilier-ancien-carpentras',
+    'Orange / Ventoux': 'immobilier-ancien-orange-ventoux', 'Luberon': 'immobilier-ancien-luberon',
+    'Sud Luberon / Cavaillon': 'immobilier-ancien-sud-luberon-cavaillon'
   };
   const NOMS = { 'Aubagne/La Ciotat': 'Aubagne / La Ciotat', 'Étang de Berre/Martigues': 'Étang de Berre / Martigues', "Salon/Pays d'Arles": "Salon / Pays d'Arles", 'Est Var/Golfe': 'Est Var / Golfe', 'Haut Var/Verdon': 'Haut Var / Verdon' };
   const PROJETS = [['financement', '🏦 Financement'], ['travaux', '🔨 Travaux'], ['accompagnement', '🤝 Vente ou achat accompagné']];

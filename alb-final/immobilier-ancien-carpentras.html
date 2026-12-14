@@ -476,7 +476,7 @@
 
       <h2>Les professionnels ALB à Carpentras et dans les Monts de Vaucluse</h2>
       <ul class="pros-secteur" id="pros-secteur"><li>Chargement…</li></ul>
-      <a class="bouton-pros" href="vitrine-pros.html?zone=Carpentras%20et%20Monts%20de%20Vaucluse">Voir les pros de Carpentras et des Monts de Vaucluse</a>
+      <a class="bouton-pros" href="vitrine-pros.html?zone=Carpentras%20%2F%20Monts%20de%20Vaucluse">Voir les pros de Carpentras et des Monts de Vaucluse</a>
 
       <div class="projet bloc-rejoindre">
         <h3>Vous êtes un pro de l'immobilier ancien à Carpentras ?</h3>
@@ -655,7 +655,7 @@
 <script type="module">
   // Pros du secteur : la liste se met à jour toute seule depuis les fiches des pros
   import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-  const SECTEUR = "Carpentras et Monts de Vaucluse";
+  const SECTEUR = "Carpentras / Monts de Vaucluse";
   const CORPS = { macon: 'maçon', renovation: 'rénovation générale', plombier: 'plombier', electricien: 'électricien', peintre: 'peintre', menuisier: 'menuisier', couvreur: 'couvreur', carreleur: 'carreleur', chauffagiste: 'chauffagiste', climaticien: 'climaticien', pisciniste: 'pisciniste', paysagiste: 'paysagiste', terrassier: 'terrassier – assainissement', facadier: 'façadier – isolation' };
   const METIER = { courtier: 'courtier', artisan: 'artisan', agent: 'agent immobilier', mandataire: 'mandataire immobilier' };
   const echapper = t => String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

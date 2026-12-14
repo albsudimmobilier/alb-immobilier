@@ -477,7 +477,7 @@
 
       <h2>Les professionnels ALB dans le Lubéron</h2>
       <ul class="pros-secteur" id="pros-secteur"><li>Chargement…</li></ul>
-      <a class="bouton-pros" href="vitrine-pros.html?zone=Lub%C3%A9ron">Voir les pros du Lubéron</a>
+      <a class="bouton-pros" href="vitrine-pros.html?zone=Luberon">Voir les pros du Lubéron</a>
 
       <div class="projet bloc-rejoindre">
         <h3>Vous êtes un pro de l'immobilier ancien dans le Lubéron ?</h3>
@@ -656,7 +656,7 @@
 <script type="module">
   // Pros du secteur : la liste se met à jour toute seule depuis les fiches des pros
   import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-  const SECTEUR = "Lubéron";
+  const SECTEUR = "Luberon";
   const CORPS = { macon: 'maçon', renovation: 'rénovation générale', plombier: 'plombier', electricien: 'électricien', peintre: 'peintre', menuisier: 'menuisier', couvreur: 'couvreur', carreleur: 'carreleur', chauffagiste: 'chauffagiste', climaticien: 'climaticien', pisciniste: 'pisciniste', paysagiste: 'paysagiste', terrassier: 'terrassier – assainissement', facadier: 'façadier – isolation' };
   const METIER = { courtier: 'courtier', artisan: 'artisan', agent: 'agent immobilier', mandataire: 'mandataire immobilier' };
   const echapper = t => String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
